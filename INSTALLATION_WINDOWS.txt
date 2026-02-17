@@ -1,0 +1,240 @@
+================================================================================
+  BNGRC — GUIDE D'INSTALLATION WINDOWS
+================================================================================
+
+Ce fichier explique comment installer BNGRC sur Windows 10/11.
+
+================================================================================
+## ÉTAPE 1: INSTALLER LES PRÉREQUIS
+================================================================================
+
+### 1.1 - Installer PHP
+
+1. Télécharger PHP 8.0+ depuis: https://windows.php.net/download/
+   (Choisir la version "Thread Safe" ZIP)
+
+2. Extraire dans: C:\php
+
+3. Ajouter PHP au PATH:
+   - Appuyer sur Win + X, sélectionner "Paramètres système"
+   - Cliquer sur "Paramètres avancés du système"
+   - Cliquer sur "Variables d'environnement"
+   - Ajouter C:\php à la variable PATH
+   - Redémarrer l'ordinateur
+
+4. Vérifier: Ouvrir Command Prompt (Cmd) et taper:
+   php --version
+
+### 1.2 - Installer MySQL
+
+1. Télécharger MySQL Community Server depuis: https://dev.mysql.com/downloads/mysql/
+
+2. Lancer l'installateur et suivre les étapes:
+   - Sélectionner "Developer Default" ou "Server only"
+   - Utiliser les paramètres par défaut
+   - Créer un service Windows MySQL80
+   - Configurer le mot de passe root (laisser vide ou noter le mot de passe)
+
+3. Vérifier: Ouvrir Command Prompt et taper:
+   mysql --version
+
+### 1.3 - Installer Composer
+
+1. Télécharger l'installateur depuis: https://getcomposer.org/download/
+
+2. Lancer Composer-Setup.exe et suivre les étapes:
+   - Autoriser les modifications
+   - Laisser les paramètres par défaut
+   - L'installateur trouvera automatiquement PHP
+
+3. Vérifier: Ouvrir Command Prompt (cmd) et taper:
+   composer --version
+
+================================================================================
+## ÉTAPE 2: PRÉPARER LE PROJET
+================================================================================
+
+1. Télécharger ou cloner le projet BNGRC:
+   git clone [URL_DU_PROJET] C:\bngrc
+   (ou extraire le ZIP dans C:\bngrc)
+
+2. Ouvrir Command Prompt (cmd) et naviguer:
+   cd C:\bngrc
+
+3. Installer les dépendances PHP:
+   composer install
+
+   ✓ Cela crée le dossier /vendor avec toutes les dépendances
+
+================================================================================
+## ÉTAPE 3: CONFIGURER LA BASE DE DONNÉES
+================================================================================
+
+### 3.1 - Créer la base de données
+
+1. Ouvrir Command Prompt (cmd)
+
+2. Se connecter à MySQL:
+   mysql -u root -p
+   (laisser vide si pas de mot de passe, ou entrer le mot de passe)
+
+3. Exécuter les commandes SQL:
+
+   CREATE DATABASE bngrc;
+   CREATE USER 'bngrc'@'localhost' IDENTIFIED BY 'bngrc123';
+   GRANT ALL PRIVILEGES ON bngrc.* TO 'bngrc'@'localhost';
+   FLUSH PRIVILEGES;
+   EXIT;
+
+### 3.2 - Importer les données
+
+1. Ouvrir Command Prompt (cmd)
+
+2. Naviguer vers le dossier du projet:
+   cd C:\bngrc
+
+3. Importer les fichiers SQL:
+   mysql -u bngrc -pbngrc123 bngrc < don.sql
+   mysql -u bngrc -pbngrc123 bngrc < database\schema_achats.sql
+   mysql -u bngrc -pbngrc123 bngrc < insert.sql
+
+4. Vérifier que les tables sont créées:
+   mysql -u bngrc -pbngrc123 bngrc -e "SHOW TABLES;"
+
+   Vous devriez voir 10 tables:
+   - achat
+   - besoins
+   - don
+   - don_argent
+   - quantite_dm
+   - region
+   - ressources
+   - stock
+   - type_ressources
+   - ville
+
+================================================================================
+## ÉTAPE 4: LANCER LE SERVEUR
+================================================================================
+
+1. Ouvrir Command Prompt (cmd)
+
+2. Naviguer vers le dossier du projet:
+   cd C:\bngrc
+
+3. Lancer le serveur PHP:
+   php -S localhost:8888 -t public/
+
+4. Vous devriez voir:
+   Development Server (http://localhost:8888) started
+
+5. Garder cette fenêtre ouverte (c'est le serveur)
+
+================================================================================
+## ÉTAPE 5: ACCÉDER À L'APPLICATION
+================================================================================
+
+1. Ouvrir un navigateur web (Chrome, Firefox, Edge, etc.)
+
+2. Aller à l'adresse:
+   http://localhost:8888
+
+3. Vous serez automatiquement redirigé vers:
+   http://localhost:8888/attribution
+
+4. L'application est maintenant accessible!
+
+================================================================================
+## PAGES DISPONIBLES
+================================================================================
+
+Après le démarrage du serveur, vous pouvez accéder à:
+
+- http://localhost:8888/attribution     → Page d'accueil (Besoins vs Dons)
+- http://localhost:8888/besoins         → Gestion des besoins
+- http://localhost:8888/dons            → Gestion des dons en nature
+- http://localhost:8888/dons-argent     → Gestion des dons en argent
+- http://localhost:8888/achats          → Gestion des achats
+- http://localhost:8888/prix-ressource  → Gestion des prix
+- http://localhost:8888/recap           → Récapitulation
+
+================================================================================
+## DÉPANNAGE WINDOWS
+================================================================================
+
+### PHP n'est pas reconnu:
+
+1. Vérifier que PHP est installé:
+   C:\php\php.exe --version
+
+2. Si le chemin n'est pas reconnu, utiliser le chemin complet:
+   C:\php\php.exe -S localhost:8888 -t public/
+
+3. Sinon, reconfigurer les variables d'environnement Windows
+
+### MySQL n'est pas reconnu:
+
+1. Vérifier le programme d'installation de MySQL
+
+2. Si le service MySQL ne fonctionne pas:
+   - Ouvrir Services (services.msc)
+   - Chercher "MySQL80"
+   - Cliquer droit → Démarrer
+
+3. Vérifier la connexion:
+   mysql -u root -p
+
+### Port 8888 déjà utilisé:
+
+Solution: Utiliser un autre port
+   php -S localhost:8889 -t public/
+
+Puis accéder à: http://localhost:8889
+
+### Erreur de connexion à la base de données:
+
+Vérifier dans app/Config/Database.php:
+- DB_HOST = '127.0.0.1' ✓
+- DB_NAME = 'bngrc' ✓
+- DB_USER = 'bngrc' ✓
+- DB_PASS = 'bngrc123' ✓
+
+### Composer: "Could not open input file"
+
+Naviguer vers le bon dossier:
+cd C:\chemin\vers\BNGRC
+
+Puis relancer:
+composer install
+
+================================================================================
+## ARRÊTER LE SERVEUR
+================================================================================
+
+Dans la fenêtre Command Prompt où le serveur s'exécute:
+Appuyer sur Ctrl + C
+
+================================================================================
+## NOTES IMPORTANTES
+================================================================================
+
+✓ Ne jamais modifier le dossier /vendor
+✓ Toutes les données sont dans MySQL
+✓ Sauvegarder régulièrement la base de données
+✓ En production, utiliser IIS ou Apache au lieu du serveur PHP intégré
+✓ Changer les identifiants MySQL par défaut (bngrc/bngrc123)
+
+================================================================================
+## CONTACTS & SUPPORT
+================================================================================
+
+Si vous rencontrez des problèmes:
+
+1. Vérifier le README.txt pour des informations générales
+2. Vérifier que tous les prérequis sont installés
+3. Vérifier que MySQL est lancé
+4. Vérifier que le port 8888 est disponible
+
+================================================================================
+FIN DU GUIDE WINDOWS
+================================================================================

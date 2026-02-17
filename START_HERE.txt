@@ -1,0 +1,288 @@
+================================================================================
+  BNGRC — GUIDE DE DOCUMENTATION
+  Lire ce fichier en premier!
+================================================================================
+
+Bienvenue dans le projet BNGRC!
+
+Ce dossier contient plusieurs fichiers de documentation pour vous aider à
+installer, configurer et déployer l'application.
+
+================================================================================
+## 📚 FICHIERS DE DOCUMENTATION
+================================================================================
+
+1️⃣  QUICK_START.txt (LIRE EN PREMIER)
+    Fichier: ./QUICK_START.txt
+    Temps: 2 minutes
+    
+    Contenu:
+    - Démarrage rapide (30 secondes)
+    - Accès rapide aux pages
+    - Dépannage immédiat des problèmes
+    
+    👉 Lire si vous avez déjà tout installé
+    👉 Lire si vous voulez redémarrer rapidement
+
+2️⃣  README.txt (GUIDE COMPLET)
+    Fichier: ./README.txt
+    Temps: 15-30 minutes
+    
+    Contenu:
+    - Configuration requise détaillée
+    - Installation étape par étape
+    - Configuration de la base de données
+    - Lancement du serveur (3 options)
+    - Dépannage approfondi
+    - Structure du projet
+    - Notes de sécurité
+    
+    👉 Lire pour une installation complète
+    👉 Lire pour comprendre l'architecture
+
+3️⃣  INSTALLATION_WINDOWS.txt (SPÉCIFIQUE WINDOWS)
+    Fichier: ./INSTALLATION_WINDOWS.txt
+    Temps: 20 minutes
+    
+    Contenu:
+    - Installation de PHP sur Windows
+    - Installation de MySQL sur Windows
+    - Installation de Composer
+    - Configuration Windows spécifique
+    - Dépannage Windows
+    - Guide Services.msc
+    
+    👉 Lire si vous êtes sur Windows 10/11
+    👉 Lire pour des instructions graphiques détaillées
+
+4️⃣  .env.example (MODÈLE DE CONFIGURATION)
+    Fichier: ./.env.example
+    
+    Contenu:
+    - Variables de base de données
+    - Configuration du serveur
+    - Variables d'application
+    - Commentaires explicatifs
+    
+    👉 Copier et renommer en .env si nécessaire
+    👉 Consulter pour modifier la configuration
+
+5️⃣  install.sh (SCRIPT D'INSTALLATION AUTOMATISÉE)
+    Fichier: ./install.sh
+    Plateforme: Linux/macOS uniquement
+    Temps: 5 minutes
+    
+    Contenu:
+    - Vérification des prérequis
+    - Installation des dépendances
+    - Configuration MySQL
+    - Import des données
+    
+    👉 Lancer pour une installation automatisée
+    👉 Usage: bash install.sh (ou ./install.sh)
+
+================================================================================
+## 🎯 PAR SYSTÈME D'EXPLOITATION
+================================================================================
+
+LINUX (Ubuntu, Debian, etc.):
+  1. Lire: README.txt (sections 1-4)
+  2. OU Lancer: bash install.sh
+  3. Démarrer: php -S localhost:8888 -t public/
+
+macOS:
+  1. Lire: README.txt (sections 1-4)
+  2. OU Lancer: bash install.sh
+  3. Démarrer: php -S localhost:8888 -t public/
+
+WINDOWS 10/11:
+  1. Lire: INSTALLATION_WINDOWS.txt
+  2. OU Lire: README.txt (sections 1-4)
+  3. Démarrer: php -S localhost:8888 -t public/
+
+================================================================================
+## 📋 CHECKLIST D'INSTALLATION
+================================================================================
+
+AVANT DE DÉMARRER:
+  ☐ J'ai lue la documentation appropriée
+  ☐ J'ai PHP 8.0+ installé
+  ☐ J'ai MySQL 5.7+ installé
+  ☐ J'ai Composer installé
+
+INSTALLATION:
+  ☐ J'ai téléchargé/cloné le projet BNGRC
+  ☐ J'ai exécuté: composer install
+  ☐ J'ai créé la base de données
+  ☐ J'ai importé les fichiers SQL
+
+LANCEMENT:
+  ☐ J'ai démarré MySQL
+  ☐ J'ai lancé le serveur PHP
+  ☐ Je peux accéder à http://localhost:8888
+
+VÉRIFICATION:
+  ☐ La page s'affiche sans erreur
+  ☐ Je peux naviguer entre les pages
+  ☐ Je peux créer un besoin (test formulaire)
+
+================================================================================
+## 🔗 PAGES PRINCIPALES
+================================================================================
+
+Une fois installée, l'application propose ces pages:
+
+NAVIGATION:
+  - Attribution (Besoins vs Dons)     http://localhost:8888/attribution
+  - Besoins                            http://localhost:8888/besoins
+  - Dons en nature                     http://localhost:8888/dons
+  - Dons en argent                     http://localhost:8888/dons-argent
+  - Achats                             http://localhost:8888/achats
+  - Prix des ressources                http://localhost:8888/prix-ressource
+  - Récapitulation                     http://localhost:8888/recap
+
+DONNÉES DE TEST:
+  - 6 régions et 6 villes
+  - 5 types de ressources
+  - 12 ressources différentes
+  - 12 besoins initiaux
+  - 5 dons en argent de test
+
+================================================================================
+## ⚙️ CONFIGURATION DE BASE
+================================================================================
+
+IDENTIFIANTS MYSQL (par défaut):
+  Host:     localhost
+  Database: bngrc
+  User:     bngrc
+  Password: bngrc123
+
+SERVEUR:
+  Host:  localhost
+  Port:  8888
+  Root: public/
+
+SÉCURITÉ:
+  ⚠️ NE PAS utiliser les identifiants par défaut en PRODUCTION
+  ✓ Générer des identifiants forts
+  ✓ Activer HTTPS/SSL en production
+  ✓ Configurer un pare-feu
+
+================================================================================
+## 🆘 DÉPANNAGE RAPIDE
+================================================================================
+
+ERREUR: "Connection refused"
+  → MySQL n'est pas lancé
+  → Consulter README.txt section 6
+
+ERREUR: "Class not found"
+  → Dépendances non installées
+  → Lancer: composer install
+
+ERREUR: "SQLSTATE[HY000]"
+  → Problème de connexion DB
+  → Vérifier les identifiants dans app/Config/Database.php
+
+ERREUR: "Port déjà utilisé"
+  → Un autre service utilise le port 8888
+  → Utiliser: php -S localhost:8889 -t public/
+
+================================================================================
+## 📞 RESSOURCES ADDITIONNELLES
+================================================================================
+
+DOCUMENTATION INTERNE:
+  - To do.txt          → Liste complète des fonctionnalités
+  - composer.json      → Dépendances du projet
+  - app/Config/Database.php → Configuration MySQL
+
+RESSOURCES EXTERNES:
+  - PHP: https://www.php.net/docs.php
+  - MySQL: https://dev.mysql.com/doc/
+  - Composer: https://getcomposer.org/doc/
+  - Flight Framework: http://flightphp.com/
+
+================================================================================
+## ✅ VÉRIFICATION DE L'INSTALLATION
+================================================================================
+
+Après le démarrage, vérifier:
+
+1. Accéder à http://localhost:8888
+   → Vous devez voir la page "Besoins vs Dons"
+
+2. Vérifier la base de données:
+   → mysql -u bngrc -pbngrc123 bngrc -e "SHOW TABLES;"
+   → Vous devez voir 10 tables
+
+3. Tester un formulaire:
+   → Aller à /besoins
+   → Créer un nouveau besoin
+   → Vérifier que le message "succès" s'affiche
+
+4. Consulter les données:
+   → Aller à /attribution
+   → Vérifier que des besoins s'affichent
+   → Vérifier les statistiques
+
+Si tout fonctionne = Installation réussie! 🎉
+
+================================================================================
+## 💡 CONSEILS
+================================================================================
+
+✓ Garder la terminal/cmd ouvert pendant que vous testez l'application
+✓ Les fichiers .php ne nécessitent pas de redémarrage (changements immédiats)
+✓ Les modifications CSS/JS peuvent nécessiter un Ctrl+F5 (hard refresh)
+✓ Vérifier les logs MySQL en cas d'erreur
+✓ Faire des sauvegardes régulières de la base de données
+
+================================================================================
+## 🚀 PROCHAINES ÉTAPES (APRÈS INSTALLATION)
+================================================================================
+
+1. Explorer les différentes pages
+2. Ajouter des données de test
+3. Tester tous les formulaires
+4. Lire To do.txt pour les fonctionnalités
+5. Consulter le code source (bien documenté)
+6. Personnaliser selon vos besoins
+
+================================================================================
+## 📝 NOTES IMPORTANTES
+================================================================================
+
+⚠️ DÉVELOPPEMENT:
+  - Utiliser le serveur PHP intégré uniquement pour développer
+  - Vérifier la console du navigateur (F12) pour les erreurs JS
+
+⚠️ PRODUCTION:
+  - Utiliser Apache ou Nginx
+  - Activer HTTPS/SSL
+  - Changer tous les identifiants par défaut
+  - Configurer des sauvegardes automatiques
+  - Activer les logs
+  - Restreindre les accès
+
+⚠️ DONNÉES:
+  - Les données sont en temps réel (pas de cache)
+  - Toutes les modifications affectent immédiatement MySQL
+  - Faire des sauvegardes régulières
+
+================================================================================
+## 👥 AUTEURS
+================================================================================
+
+Dahmyan  — Configuration BD, Gestion des dons, Documentation
+Bryan    — API, Gestion des prix, Tests
+Yohan    — MVC, Attribution, Récapitulation
+
+Version: 1.0
+Date: 17 février 2026
+Plateforme: Linux, macOS, Windows
+
+================================================================================
+BIENVENUE! 🎉 BONNE UTILISATION!
+================================================================================

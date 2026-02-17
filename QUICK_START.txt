@@ -1,0 +1,115 @@
+================================================================================
+  BNGRC — QUICK START (Démarrage rapide)
+================================================================================
+
+Si vous avez déjà tout installé, voici comment redémarrer BNGRC rapidement.
+
+================================================================================
+## 🚀 LINUX / macOS — 30 SECONDES
+================================================================================
+
+1. Ouvrir Terminal
+
+2. Naviguer vers le projet:
+   cd chemin/vers/BNGRC
+
+3. Lancer le serveur:
+   php -S localhost:8888 -t public/
+
+4. Ouvrir le navigateur:
+   http://localhost:8888
+
+✅ C'est tout !
+
+================================================================================
+## 🚀 WINDOWS — 30 SECONDES
+================================================================================
+
+1. Ouvrir Command Prompt (cmd)
+
+2. Naviguer vers le projet:
+   cd C:\chemin\vers\BNGRC
+
+3. Lancer le serveur:
+   php -S localhost:8888 -t public/
+
+4. Ouvrir le navigateur:
+   http://localhost:8888
+
+✅ C'est tout !
+
+================================================================================
+## 📋 PRÉREQUIS (Premier démarrage uniquement)
+================================================================================
+
+LINUX/macOS:
+  1. sudo systemctl start mysql        # Démarrer MySQL
+  2. composer install                 # Installer les dépendances (si nécessaire)
+
+WINDOWS:
+  1. Vérifier que MySQL80 est lancé (Services.msc)
+  2. composer install                 # Installer les dépendances (si nécessaire)
+
+================================================================================
+## 🌐 ACCÈS RAPIDE
+================================================================================
+
+Après le démarrage, accéder directement à:
+
+Attribution (Accueil):      http://localhost:8888/attribution
+Besoins:                    http://localhost:8888/besoins
+Dons en nature:             http://localhost:8888/dons
+Dons en argent:             http://localhost:8888/dons-argent
+Achats:                     http://localhost:8888/achats
+Gestion des prix:           http://localhost:8888/prix-ressource
+Récapitulation:             http://localhost:8888/recap
+
+================================================================================
+## ⚠ PROBLÈMES COURANTS
+================================================================================
+
+ERREUR: "Connection refused" (Port 8888)
+SOLUTION: Utiliser un autre port
+  php -S localhost:8889 -t public/
+
+ERREUR: "SQLSTATE[HY000]"
+SOLUTION: Vérifier que MySQL est lancé
+  Linux:   sudo systemctl start mysql
+  macOS:   mysql.server start
+  Windows: Vérifier Services.msc
+
+ERREUR: "Class not found"
+SOLUTION: Réinstaller les dépendances
+  composer install
+
+================================================================================
+## 🛑 ARRÊTER LE SERVEUR
+================================================================================
+
+Dans la fenêtre du serveur:
+  Appuyer sur Ctrl + C
+
+================================================================================
+## 📊 IDENTIFIANTS PAR DÉFAUT
+================================================================================
+
+Base de données:
+  Host:     localhost
+  Database: bngrc
+  User:     bngrc
+  Password: bngrc123
+
+ATTENTION: Changer ces identifiants en production!
+
+================================================================================
+## 📚 POUR PLUS D'INFORMATIONS
+================================================================================
+
+Installation complète:       Lire README.txt
+Installation Windows:        Lire INSTALLATION_WINDOWS.txt
+Installation Linux/macOS:    Lancer ./install.sh
+Configuration:              Voir .env.example
+
+================================================================================
+FIN — Happy coding! 🎉
+================================================================================
